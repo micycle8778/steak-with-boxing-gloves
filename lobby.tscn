@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3 uid="uid://ljii8x0th5nf"]
+
+[ext_resource type="Script" uid="uid://bfw75lfcuc6h7" path="res://lobby.gd" id="1_ll2xe"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ll2xe")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -226.5
+offset_top = 161.0
+offset_right = 226.5
+offset_bottom = 454.0
+grow_horizontal = 2
+
+[node name="PlayerList" type="VBoxContainer" parent="PanelContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -119.5
+offset_top = 67.0
+offset_right = 119.5
+offset_bottom = 134.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 48
+text = "Player List"
+
+[node name="Buttons" type="HBoxContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -178.0
+offset_top = -139.0
+offset_right = 178.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HostButton" type="Button" parent="Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Host Server"
+
+[node name="Control" type="Control" parent="Buttons"]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+
+[node name="JoinButton" type="Button" parent="Buttons"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Join Server"
+
+[node name="StartGame" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_top = 507.0
+offset_right = 86.0
+offset_bottom = 554.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 28
+text = "Start Game"
+
+[connection signal="pressed" from="Buttons/HostButton" to="." method="_on_host_button_pressed"]
+[connection signal="pressed" from="Buttons/JoinButton" to="." method="_on_join_button_pressed"]
+[connection signal="pressed" from="StartGame" to="." method="_on_start_game_pressed"]
